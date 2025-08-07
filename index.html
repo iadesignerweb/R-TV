@@ -25,7 +25,7 @@
       flex-direction: column;
       background: linear-gradient(180deg, #0a0a0a, #0e0e0e);
     }
-    
+
     header {
       background-color: var(--bg-secondary);
       padding: 15px 20px;
@@ -37,23 +37,23 @@
     }
 
     .menu-toggle {
-        display: block; /* Visível em mobile */
-        cursor: pointer;
-        font-size: 1.5rem;
-        color: var(--accent-color);
+      display: block;
+      cursor: pointer;
+      font-size: 1.5rem;
+      color: var(--accent-color);
     }
-    
+
     .logo {
       font-size: 1.5rem;
       font-weight: bold;
       color: var(--text-color);
       letter-spacing: -0.5px;
     }
-    
+
     .logo span {
       color: var(--accent-color);
     }
-    
+
     main {
       flex: 1;
       display: flex;
@@ -67,13 +67,13 @@
       position: relative;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
     }
-    
+
     .video-player {
       width: 100%;
-      padding-top: 56.25%; /* Proporção de tela 16:9 */
+      padding-top: 56.25%;
       position: relative;
     }
-    
+
     .video-player video {
       position: absolute;
       top: 0;
@@ -107,7 +107,7 @@
       font-size: 1.3em;
       color: #fff;
     }
-    
+
     .channel-list-container .close-btn {
       display: block;
       color: var(--text-color);
@@ -139,7 +139,7 @@
       background-color: #3a3a3a;
       transform: translateY(-2px);
     }
-    
+
     .channel-name {
       font-size: 1em;
       font-weight: 500;
@@ -158,16 +158,15 @@
       z-index: 10;
     }
 
-    /* Medias queries para telas maiores (desktop) */
     @media (min-width: 768px) {
       body {
         flex-direction: row;
       }
-      
+
       header {
-          display: none;
+        display: none;
       }
-      
+
       main {
         flex-direction: row;
       }
@@ -189,7 +188,7 @@
         width: 300px;
         box-shadow: inset 2px 0 5px rgba(0, 0, 0, 0.2);
       }
-      
+
       .channel-list-container .close-btn {
         display: none;
       }
@@ -209,7 +208,7 @@
         <video id="player" controls autoplay></video>
       </div>
     </div>
-    
+
     <div class="channel-list-container" id="channelListSidebar">
       <span class="close-btn" onclick="toggleMenu()">×</span>
       <h2>Canais ao Vivo</h2>
@@ -223,26 +222,22 @@
 
   <script>
     const canais = [
-      { nome: "TV Senado", url: "https://5b33b873179a2.streamlock.net:443/senado/senado/playlist.m3u8" },
+      { nome: "TV Senado", url: "https://5b33b873179a2.streamlock.net/senado/senado/playlist.m3u8" },
       { nome: "TV Câmara", url: "https://stream3.camara.leg.br/tv1/manifest.m3u8" },
-      { nome: "TV Justiça", url: "https://stream3.camara.leg.br/tvjustica/tvjustica.sdp/playlist.m3u8" },
-      { nome: "TV Brasil", url: "https://stream3.camara.leg.br/tvbrasil/tvbrasil.sdp/playlist.m3u8" },
+      { nome: "TV Justiça", url: "https://stream.ebc.com.br/justica/justica/playlist.m3u8" },
+      { nome: "TV Brasil", url: "https://stream.ebc.com.br/tvbrasil/tvbrasil/playlist.m3u8" },
       { nome: "Record News", url: "https://playplusnews-lh.akamaihd.net/i/pp_nws@377054/master.m3u8" },
       { nome: "TV Cultura", url: "https://cdn-cultura-01.gvtvd.com.br/out/v1/df4e0a0b8d1a4ac7b4d5d0e3a5d3e3e2/index.m3u8" },
-      { nome: "Canal Rural", url: "https://5b33b873179a2.streamlock.net:443/canalrural/canalrural/playlist.m3u8" },
+      { nome: "Canal Rural", url: "https://5b33b873179a2.streamlock.net/canalrural/canalrural/playlist.m3u8" },
       { nome: "Rede Vida", url: "https://cvd1.cds.ebtcvd.net/live-redevida/smil:redevida.smil/playlist.m3u8" },
-      { nome: "RIT TV", url: "https://cdn-cdn-01.gvtvd.com.br/out/v1/4a9f5b5e5d5b4a5a8b5d5e5a5b5d5e5a/index.m3u8" },
+      { nome: "RIT TV", url: "https://cdn.jmvstream.com/rit/rit/playlist.m3u8" },
       { nome: "Novo Tempo", url: "https://stream.live.novotempo.com.br/tv/smil:tvnovotempo.smil/playlist.m3u8" },
       { nome: "TV Aparecida", url: "https://cdn.jmvstream.com/w/LVW-8715/ngrp:LVW8715_ZffQjrXnIC_all/chunklist.m3u8" },
       { nome: "TV Gazeta", url: "https://api.new.livestream.com/accounts/27600426/events/8616093/live.m3u8" },
-      { nome: "TV Evangelizar", url: "https://5b33b873179a2.streamlock.net:443/evangelizar/evangelizar/playlist.m3u8" },
+      { nome: "TV Evangelizar", url: "https://5b33b873179a2.streamlock.net/evangelizar/evangelizar/playlist.m3u8" },
       { nome: "Boa Vontade TV", url: "https://ythls.onrender.com/channel/UC1_1ssH2mF1J5lqTr7Jjf6g.m3u8" },
-      { nome: "TV Horizonte", url: "https://5b33b873179a2.streamlock.net:443/horizonte/horizonte/playlist.m3u8" },
-      { nome: "CNT", url: "https://ythls.onrender.com/channel/UC3tNpTOHsTnkmbwztCs30sA.m3u8" },
-      { nome: "TV Assembleia RS", url: "https://streaming.tve.rs.gov.br/tve/playlist.m3u8" },
-      { nome: "TV ALEPE", url: "https://streaming.tve.rs.gov.br/tve/playlist.m3u8" },
-      { nome: "TV ALESC", url: "https://streaming.tve.rs.gov.br/tve/playlist.m3u8" },
-      { nome: "TV ALEMG", url: "https://streaming.tve.rs.gov.br/tve/playlist.m3u8" }
+      { nome: "TV Horizonte", url: "https://5b33b873179a2.streamlock.net/horizonte/horizonte/playlist.m3u8" },
+      { nome: "CNT", url: "https://ythls.onrender.com/channel/UC3tNpTOHsTnkmbwztCs30sA.m3u8" }
     ];
 
     const player = document.getElementById("player");
@@ -255,14 +250,10 @@
         hls.loadSource(url);
         hls.attachMedia(player);
         player.hls = hls;
-        hls.on(Hls.Events.MANIFEST_PARSED, function() {
-          player.play();
-        });
+        hls.on(Hls.Events.MANIFEST_PARSED, () => player.play());
       } else if (player.canPlayType('application/vnd.apple.mpegurl')) {
         player.src = url;
-        player.addEventListener('loadedmetadata', function() {
-          player.play();
-        });
+        player.addEventListener('loadedmetadata', () => player.play());
       } else {
         alert('Este navegador não suporta a reprodução de streaming HLS.');
       }
@@ -275,7 +266,7 @@
       botao.onclick = () => {
         loadChannel(canal.url);
         if (window.innerWidth < 768) {
-            toggleMenu();
+          toggleMenu();
         }
       };
       listaCanais.appendChild(botao);
@@ -286,9 +277,8 @@
     });
 
     function toggleMenu() {
-        channelListSidebar.classList.toggle('open');
+      channelListSidebar.classList.toggle('open');
     }
-
   </script>
 </body>
 </html>
