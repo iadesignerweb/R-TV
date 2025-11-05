@@ -1,284 +1,207 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>TVStudio • Canais ao Vivo</title>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro Cultural de Custódia - 2025</title>
   <style>
-    :root {
-      --bg-primary: #121212;
-      --bg-secondary: #1a1a1a;
-      --bg-list: #2a2a2a;
-      --text-color: #e0e0e0;
-      --accent-color: #4caf50;
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
 
     body {
-      margin: 0;
-      background-color: var(--bg-primary);
-      color: var(--text-color);
-      font-family: 'Roboto', sans-serif;
-      height: 100vh;
-      display: flex;
-      flex-direction: column;
-      background: linear-gradient(180deg, #0a0a0a, #0e0e0e);
+      font-family: 'Arial', sans-serif;
+      background-color: #333;
+      color: #333;
+      padding: 20px;
+      line-height: 1.6;
     }
 
-    header {
-      background-color: var(--bg-secondary);
-      padding: 15px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
-      z-index: 10;
-    }
-
-    .menu-toggle {
-      display: block;
-      cursor: pointer;
-      font-size: 1.5rem;
-      color: var(--accent-color);
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      position: relative;
     }
 
     .logo {
-      font-size: 1.5rem;
+      position: absolute;
+      top: 15px;
+      left: 15px;
+    }
+
+    .logo img {
+      width: 65px;
+      height: auto;
+      border-radius: 50%;
+      box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+    }
+
+    h1 {
+      text-align: center;
+      color: #007bff;
+      margin-top: 70px;
+    }
+
+    form {
+      margin-top: 20px;
+    }
+
+    label {
       font-weight: bold;
-      color: var(--text-color);
-      letter-spacing: -0.5px;
-    }
-
-    .logo span {
-      color: var(--accent-color);
-    }
-
-    main {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-
-    .video-player-container {
-      width: 100%;
-      background-color: #000;
-      position: relative;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
-    }
-
-    .video-player {
-      width: 100%;
-      padding-top: 56.25%;
-      position: relative;
-    }
-
-    .video-player video {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background-color: #000;
-    }
-
-    .channel-list-container {
-      width: 100%;
-      background-color: var(--bg-secondary);
-      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2);
-      padding: 10px;
-      overflow-y: auto;
-      transform: translateX(100%);
-      position: absolute;
-      height: 100%;
-      top: 0;
-      right: 0;
-      transition: transform 0.3s ease-in-out;
-      z-index: 20;
-    }
-
-    .channel-list-container.open {
-      transform: translateX(0);
-    }
-
-    .channel-list-container h2 {
-      margin: 10px;
-      font-size: 1.3em;
-      color: #fff;
-    }
-
-    .channel-list-container .close-btn {
       display: block;
-      color: var(--text-color);
-      font-size: 1.5rem;
-      position: absolute;
-      top: 10px;
-      right: 20px;
+      margin-bottom: 5px;
+    }
+
+    input[type="text"], input[type="email"], input[type="number"] {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 12px;
+      background-color: #007bff;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
       cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
     }
 
-    #lista-canais {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
+    .btn-submit:hover {
+      background-color: #0056b3;
+      transform: scale(1.02);
     }
 
-    .canal {
-      background-color: var(--bg-list);
-      padding: 15px 20px;
-      border-radius: 6px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      transition: background-color 0.2s, transform 0.2s;
-      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
-    }
-
-    .canal:hover {
-      background-color: #3a3a3a;
-      transform: translateY(-2px);
-    }
-
-    .channel-name {
-      font-size: 1em;
-      font-weight: 500;
-      color: rgba(255, 255, 255, 0.9);
+    .message {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 16px;
+      color: #555;
     }
 
     footer {
-      background-color: var(--bg-secondary);
       text-align: center;
-      padding: 15px;
-      font-size: 0.8em;
-      color: rgba(255, 255, 255, 0.4);
-      border-top: 1px solid #2a2a2a;
-      flex-shrink: 0;
-      box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.4);
-      z-index: 10;
+      margin-top: 30px;
+      color: #fff;
+      font-size: 14px;
+      background-color: #007bff;
+      padding: 10px;
+      border-radius: 5px;
     }
 
-    @media (min-width: 768px) {
-      body {
-        flex-direction: row;
+    @media (max-width: 768px) {
+      .btn-submit {
+        font-size: 14px;
       }
 
-      header {
-        display: none;
-      }
-
-      main {
-        flex-direction: row;
-      }
-
-      .video-player-container {
-        flex: 1;
-        box-shadow: none;
-      }
-
-      .video-player {
-        height: 100%;
-        padding-top: 0;
-      }
-
-      .channel-list-container {
-        position: static;
-        transform: translateX(0);
-        flex-shrink: 0;
-        width: 300px;
-        box-shadow: inset 2px 0 5px rgba(0, 0, 0, 0.2);
-      }
-
-      .channel-list-container .close-btn {
-        display: none;
+      .logo img {
+        width: 55px;
       }
     }
   </style>
 </head>
 <body>
-
-  <header>
-    <div class="logo">TV<span>Studio</span></div>
-    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
-  </header>
-
-  <main>
-    <div class="video-player-container">
-      <div class="video-player">
-        <video id="player" controls autoplay></video>
-      </div>
+  <div class="container">
+    <!-- Logo -->
+    <div class="logo">
+      <img src="https://raw.githubusercontent.com/iadesignerweb/site/refs/heads/main/20251104_112825_0000.png" alt="Logo Custódia Cultural">
     </div>
 
-    <div class="channel-list-container" id="channelListSidebar">
-      <span class="close-btn" onclick="toggleMenu()">×</span>
-      <h2>Canais ao Vivo</h2>
-      <div id="lista-canais"></div>
-    </div>
-  </main>
+    <h1>Cadastro Cultural de Custódia - 2025</h1>
+
+    <form id="whatsapp-form">
+      <label for="name">Nome</label>
+      <input type="text" id="name" placeholder="Digite o nome" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="Digite o email" required>
+
+      <label for="city">Cidade</label>
+      <input type="text" id="city" placeholder="Digite a cidade" required>
+
+      <label for="cep">CEP</label>
+      <input type="number" id="cep" placeholder="Digite o CEP" required>
+
+      <label for="address">Endereço</label>
+      <input type="text" id="address" placeholder="Digite o endereço" required>
+
+      <label for="state">Estado</label>
+      <input type="text" id="state" placeholder="Digite o estado" required>
+
+      <label for="country">País</label>
+      <input type="text" id="country" placeholder="Digite o país" required>
+
+      <label for="company">Qual Seu Seguimento Cultural?</label>
+      <input type="text" id="company" placeholder="Digite ou cole algum link de comprovação" required>
+
+      <label for="bio">Breve Histórico</label>
+      <input type="text" id="bio" placeholder="Breve histórico ou grupo que participa" required>
+
+      <label for="mawerere">Você já foi contemplado em algum projeto cultural?</label>
+      <input type="text" id="mawerere" placeholder="Sim ou Não" required>
+
+      <label for="details">Outros Detalhes</label>
+      <input type="text" id="details" placeholder="Detalhes adicionais" required>
+
+      <button type="submit" class="btn-submit">Enviar pelo WhatsApp</button>
+    </form>
+
+    <p class="message">
+      Mais Informações: <b>custodiadeptcultura@gmail.com</b>
+    </p>
+  </div>
 
   <footer>
-    <p>© 2025 TVStudio. Todos os direitos reservados.</p>
+    © Copyright 2025 - Departamento de Cultura @
   </footer>
 
   <script>
-    const canais = [
-      { nome: "TV Senado", url: "https://5b33b873179a2.streamlock.net/senado/senado/playlist.m3u8" },
-      { nome: "TV Câmara", url: "https://stream3.camara.leg.br/tv1/manifest.m3u8" },
-      { nome: "TV Justiça", url: "https://stream.ebc.com.br/justica/justica/playlist.m3u8" },
-      { nome: "TV Brasil", url: "https://stream.ebc.com.br/tvbrasil/tvbrasil/playlist.m3u8" },
-      { nome: "Record News", url: "https://playplusnews-lh.akamaihd.net/i/pp_nws@377054/master.m3u8" },
-      { nome: "TV Cultura", url: "https://cdn-cultura-01.gvtvd.com.br/out/v1/df4e0a0b8d1a4ac7b4d5d0e3a5d3e3e2/index.m3u8" },
-      { nome: "Canal Rural", url: "https://5b33b873179a2.streamlock.net/canalrural/canalrural/playlist.m3u8" },
-      { nome: "Rede Vida", url: "https://cvd1.cds.ebtcvd.net/live-redevida/smil:redevida.smil/playlist.m3u8" },
-      { nome: "RIT TV", url: "https://cdn.jmvstream.com/rit/rit/playlist.m3u8" },
-      { nome: "Novo Tempo", url: "https://stream.live.novotempo.com.br/tv/smil:tvnovotempo.smil/playlist.m3u8" },
-      { nome: "TV Aparecida", url: "https://cdn.jmvstream.com/w/LVW-8715/ngrp:LVW8715_ZffQjrXnIC_all/chunklist.m3u8" },
-      { nome: "TV Gazeta", url: "https://api.new.livestream.com/accounts/27600426/events/8616093/live.m3u8" },
-      { nome: "TV Evangelizar", url: "https://5b33b873179a2.streamlock.net/evangelizar/evangelizar/playlist.m3u8" },
-      { nome: "Boa Vontade TV", url: "https://ythls.onrender.com/channel/UC1_1ssH2mF1J5lqTr7Jjf6g.m3u8" },
-      { nome: "TV Horizonte", url: "https://5b33b873179a2.streamlock.net/horizonte/horizonte/playlist.m3u8" },
-      { nome: "CNT", url: "https://ythls.onrender.com/channel/UC3tNpTOHsTnkmbwztCs30sA.m3u8" }
-    ];
+    document.getElementById('whatsapp-form').addEventListener('submit', function(event) {
+      event.preventDefault();
 
-    const player = document.getElementById("player");
-    const listaCanais = document.getElementById("lista-canais");
-    const channelListSidebar = document.getElementById("channelListSidebar");
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const city = document.getElementById('city').value;
+      const cep = document.getElementById('cep').value;
+      const address = document.getElementById('address').value;
+      const state = document.getElementById('state').value;
+      const country = document.getElementById('country').value;
+      const company = document.getElementById('company').value;
+      const bio = document.getElementById('bio').value;
+      const mawerere = document.getElementById('mawerere').value;
+      const details = document.getElementById('details').value;
 
-    function loadChannel(url) {
-      if (Hls.isSupported()) {
-        const hls = new Hls();
-        hls.loadSource(url);
-        hls.attachMedia(player);
-        player.hls = hls;
-        hls.on(Hls.Events.MANIFEST_PARSED, () => player.play());
-      } else if (player.canPlayType('application/vnd.apple.mpegurl')) {
-        player.src = url;
-        player.addEventListener('loadedmetadata', () => player.play());
-      } else {
-        alert('Este navegador não suporta a reprodução de streaming HLS.');
-      }
-    }
+      const message = 
+        `🟦 *Cadastro Cultural de Custódia 2025* 🟦\n\n` +
+        `👤 *Nome:* ${name}\n` +
+        `📧 *Email:* ${email}\n` +
+        `🏙️ *Cidade:* ${city}\n` +
+        `📮 *CEP:* ${cep}\n` +
+        `🏠 *Endereço:* ${address}\n` +
+        `🗺️ *Estado:* ${state}\n` +
+        `🌎 *País:* ${country}\n` +
+        `🎭 *Segmento Cultural:* ${company}\n` +
+        `📖 *Histórico:* ${bio}\n` +
+        `🏆 *Contemplado em projetos?* ${mawerere}\n` +
+        `📝 *Outros Detalhes:* ${details}\n\n` +
+        `📩 *Enviado via formulário oficial do Departamento de Cultura*`;
 
-    canais.forEach((canal, index) => {
-      const botao = document.createElement("div");
-      botao.className = "canal";
-      botao.innerHTML = `<span class="channel-name">${canal.nome}</span>`;
-      botao.onclick = () => {
-        loadChannel(canal.url);
-        if (window.innerWidth < 768) {
-          toggleMenu();
-        }
-      };
-      listaCanais.appendChild(botao);
+      const encodedMessage = encodeURIComponent(message);
+      const whatsappURL = `https://wa.me/5587999148518?text=${encodedMessage}`;
 
-      if (index === 0) {
-        loadChannel(canal.url);
-      }
+      window.open(whatsappURL, '_blank');
     });
-
-    function toggleMenu() {
-      channelListSidebar.classList.toggle('open');
-    }
   </script>
 </body>
 </html>
